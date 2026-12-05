@@ -497,37 +497,34 @@ def scene_f16(d, x, y, w, h):
     starburst(d, jx2 + 24, jy2 + 2, 6, fill=(255, 160, 50), n=8)
 
 
-def scene_moscow(d, x, y, w, h):
-    """Card 14: Moscow — St Basil's domes, Kremlin wall, two summoned envoys' flags."""
-    rect(d, [x, y, x + w, y + h], fill=(228, 190, 150))
-    circle(d, x + w * 0.82, y + h * 0.18, 11, fill=(240, 200, 110))
-    # Kremlin wall
-    rect(d, [x, y + h * 0.72, x + w, y + h * 0.95], fill=(160, 60, 45))
-    for i in range(6):
-        rect(d, [x + w * (0.03 + i * 0.16), y + h * 0.66, x + w * (0.09 + i * 0.16), y + h * 0.72],
-             fill=(160, 60, 45))
-    # St Basil's domes
-    domes = [(0.18, 0.34, 12, RED), (0.32, 0.26, 14, (30, 120, 80)), (0.46, 0.34, 12, GOLD),
-             (0.58, 0.28, 13, (40, 90, 160))]
-    for dx, dy, dr, col in domes:
-        cx, cy = x + w * dx, y + h * dy
-        circle(d, cx, cy, dr, fill=col)
-        poly(d, [(cx - dr, cy), (cx, cy - dr - 6), (cx + dr, cy)], fill=col)
-        rect(d, [cx - dr * 0.7, cy, cx + dr * 0.7, y + h * 0.72], fill=(235, 225, 205))
-    # two flags on poles (UK + France, simplified)
-    for i, fx in enumerate([0.72, 0.86]):
-        px = x + w * fx
-        line(d, [(px, y + h * 0.40), (px, y + h * 0.95)], fill=(80, 80, 80), width=2)
-        if i == 0:  # Union Jack (simplified)
-            rect(d, [px, y + h * 0.40, px + 22, y + h * 0.54], fill=(30, 60, 140))
-            line(d, [(px, y + h * 0.47), (px + 22, y + h * 0.47)], fill=WHITE, width=3)
-            line(d, [(px + 11, y + h * 0.40), (px + 11, y + h * 0.54)], fill=WHITE, width=3)
-            line(d, [(px, y + h * 0.47), (px + 22, y + h * 0.47)], fill=RED, width=1)
-            line(d, [(px + 11, y + h * 0.40), (px + 11, y + h * 0.54)], fill=RED, width=1)
-        else:  # Tricolore
-            rect(d, [px, y + h * 0.40, px + 7, y + h * 0.54], fill=(30, 60, 140))
-            rect(d, [px + 7, y + h * 0.40, px + 15, y + h * 0.54], fill=WHITE)
-            rect(d, [px + 15, y + h * 0.40, px + 22, y + h * 0.54], fill=RED)
+def scene_watercannon(d, x, y, w, h):
+    """Card 14: water cannon in the South China Sea — a big coast-guard ship
+    spraying an arc of water at a smaller Philippine vessel."""
+    rect(d, [x, y, x + w, y + h], fill=(178, 205, 222))
+    circle(d, x + w * 0.84, y + h * 0.16, 9, fill=(245, 228, 150))
+    # sea
+    rect(d, [x, y + h * 0.62, x + w, y + h], fill=SEA)
+    for i in range(4):
+        line(d, [(x + w * (0.04 + i * 0.22), y + h * (0.72 + (i % 2) * 0.09)),
+                 (x + w * (0.14 + i * 0.22), y + h * (0.72 + (i % 2) * 0.09))],
+             fill=(200, 225, 235), width=2)
+    # big coast-guard ship (left) with water cannon
+    hx, hy = x + w * 0.06, y + h * 0.48
+    rect(d, [hx, hy, hx + w * 0.42, hy + 12], fill=(90, 95, 105))
+    rect(d, [hx + 6, hy - 14, hx + w * 0.30, hy], fill=(225, 225, 220))
+    rect(d, [hx + w * 0.30, hy - 8, hx + w * 0.36, hy], fill=(200, 60, 50))
+    line(d, [(hx + w * 0.30, hy - 8), (hx + w * 0.40, hy - 18)], fill=(70, 75, 85), width=3)
+    # water-cannon spray arcing across to the small vessel
+    for sx, sy, sr in [(0.50, 0.30, 4), (0.56, 0.22, 5), (0.62, 0.18, 5),
+                       (0.68, 0.20, 4), (0.73, 0.26, 4), (0.58, 0.34, 3),
+                       (0.64, 0.30, 3), (0.70, 0.34, 3)]:
+        circle(d, x + w * sx, y + h * sy, sr, fill=(225, 238, 245))
+    # small Philippine vessel (right), taking the spray
+    px, py = x + w * 0.74, y + h * 0.52
+    poly(d, [(px, py + 10), (px + w * 0.20, py + 10), (px + w * 0.20, py + 2),
+             (px + w * 0.14, py + 2)], fill=WHITE)
+    rect(d, [px + w * 0.05, py - 6, px + w * 0.12, py + 2], fill=(200, 210, 220))
+    line(d, [(px + w * 0.08, py - 16), (px + w * 0.08, py - 6)], fill=(80, 80, 80), width=2)
 
 
 def scene_storm(d, x, y, w, h):
@@ -563,39 +560,29 @@ def scene_storm(d, x, y, w, h):
         line(d, [(rx, y + h * 0.40), (rx - 2, y + h * 0.52)], fill=(200, 205, 215), width=1)
 
 
-def scene_doordash(d, x, y, w, h):
-    """Card 16: DoorDash courier on a scooter, phone flashing a breach alert."""
-    rect(d, [x, y, x + w, y + h], fill=(210, 200, 185))
-    # street + buildings
-    rect(d, [x, y + h * 0.70, x + w, y + h], fill=(120, 118, 110))
-    for bx, bw, bh in [(0.02, 0.16, 0.42), (0.80, 0.16, 0.50)]:
-        rect(d, [x + w * bx, y + h * 0.70 - h * bh, x + w * (bx + bw), y + h * 0.70], fill=(150, 140, 125))
-        for wy in range(2):
-            rect(d, [x + w * (bx + 0.03), y + h * 0.70 - h * bh + 6 + wy * 12,
-                     x + w * (bx + 0.06), y + h * 0.70 - h * bh + 12 + wy * 12], fill=(90, 100, 120))
-    # scooter + rider
-    sx, sy = x + w * 0.30, y + h * 0.66
-    circle(d, sx - 14, sy + 8, 6, fill=BLACK)
-    circle(d, sx + 16, sy + 8, 6, fill=BLACK)
-    line(d, [(sx - 14, sy + 8), (sx + 16, sy + 8)], fill=(200, 50, 50), width=4)
-    line(d, [(sx + 14, sy + 8), (sx + 18, sy - 8)], fill=(200, 50, 50), width=3)
-    line(d, [(sx - 2, sy + 8), (sx - 4, sy - 10)], fill=(200, 50, 50), width=3)
-    # rider
-    circle(d, sx - 2, sy - 20, 6, fill=(222, 178, 140))
-    rect(d, [sx - 8, sy - 14, sx + 4, sy + 2], fill=(30, 90, 140))
-    rect(d, [sx - 14, sy - 12, sx - 6, sy - 2], fill=RED)  # delivery box on back
-    # big phone with alert
-    px, py, pw, ph = x + w * 0.62, y + h * 0.14, w * 0.26, h * 0.62
-    rect(d, [px, py, px + pw, py + ph], fill=(25, 25, 30))
-    rect(d, [px + 3, py + 3, px + pw - 3, py + ph - 3], fill=(240, 240, 235))
-    # food bag on the phone screen
-    rect(d, [px + pw * 0.25, py + ph * 0.42, px + pw * 0.75, py + ph * 0.68], fill=(220, 90, 40))
-    rect(d, [px + pw * 0.35, py + ph * 0.36, px + pw * 0.65, py + ph * 0.44], fill=(200, 70, 30))
-    # red warning triangle
-    tx, ty = px + pw / 2, py + ph * 0.20
-    poly(d, [(tx, ty - 9), (tx + 10, ty + 7), (tx - 10, ty + 7)], fill=RED)
+def scene_aishield(d, x, y, w, h):
+    """Card 16: AI crypto shield — a gold padlock over circuit traces,
+    with an AI chip guarding the lock."""
+    rect(d, [x, y, x + w, y + h], fill=(24, 38, 62))
+    # circuit traces
+    for (x0, y0, x1, y1) in [(0.04, 0.12, 0.30, 0.12), (0.04, 0.12, 0.04, 0.30),
+                             (0.70, 0.85, 0.96, 0.85), (0.96, 0.85, 0.96, 0.62),
+                             (0.68, 0.10, 0.68, 0.26), (0.06, 0.88, 0.28, 0.88)]:
+        line(d, [(x + w * x0, y + h * y0), (x + w * x1, y + h * y1)], fill=(90, 120, 160), width=1)
+    for (cx, cy) in [(0.04, 0.12), (0.30, 0.12), (0.04, 0.30), (0.96, 0.85),
+                     (0.96, 0.62), (0.68, 0.10), (0.68, 0.26), (0.06, 0.88), (0.28, 0.88)]:
+        circle(d, x + w * cx, y + h * cy, 2, fill=GOLD)
+    # AI chip (top right)
+    cx0, cy0 = x + w * 0.74, y + h * 0.10
+    rect(d, [cx0, cy0, cx0 + 26, cy0 + 18], fill=(40, 70, 110), outline=GOLD, width=1)
     f = F(SANS_B, 11)
-    d.text((tx - f.getlength("!") / 2, ty - 5), "!", font=f, fill=WHITE)
+    d.text((cx0 + 13 - f.getlength("AI") / 2, cy0 + 3), "AI", font=f, fill=GOLD)
+    # big padlock (centre-left)
+    lx, ly = x + w * 0.34, y + h * 0.34
+    d.arc([lx + 8, ly - 12, lx + 34, ly + 8], 180, 360, fill=(200, 205, 215), width=4)
+    rect(d, [lx, ly, lx + 42, ly + 26], fill=GOLD)
+    circle(d, lx + 21, ly + 12, 5, fill=(24, 38, 62))
+    rect(d, [lx + 19, ly + 12, lx + 23, ly + 22], fill=(24, 38, 62))
 
 
 # =====================================================================
@@ -618,9 +605,9 @@ PINS = {
     11: (37, 7),   # Damascus — al-Sharaa
     12: (33, 6),   # Brussels
     13: (41, 6),   # Tehran — F-16 claim
-    14: (40, 4),   # Moscow
-    15: (16, 5),   # Ohio Valley — US storm
-    16: (9, 7),    # San Francisco — DoorDash
+    14: (53, 13),  # Philippines — water cannon clash
+    15: (14, 7),   # Texas-Arkansas — US storm
+    16: (9, 7),    # San Francisco — AI crypto safeguards
 }
 
 
@@ -669,7 +656,7 @@ LEADS = [
          scene=scene_riyadh),
     dict(num=0, kicker="PAKISTAN · BALOCHISTAN", head="GUNMEN SEIZE MINE, TAKE 30 HOSTAGE",
          body="Militants stormed Barrick\u2019s Reko Diq copper-gold camp, killing five and "
-              "holding about two dozen workers, including Australians and South Africans. "
+              "holding 30 workers, including Australians and South Africans. "
               "Troops rescued 950 people.",
          scene=scene_reko),
     dict(num=0, kicker="CHINA · FUJIAN", head="TUNNEL FIRE KILLS 26",
@@ -692,8 +679,8 @@ CARDS_ROW1 = [
     dict(num=7, kicker="DOHA FORUM · MI6", head="SPY CHIEF WARNS OF AI PERIL",
          body="MI6 chief Metreweli called AI risks \u201cpotentially catastrophic\u201d.",
          scene=scene_mi6),
-    dict(num=8, kicker="UNITED STATES · TEXAS", head="FIRING SQUAD FOR FORT HOOD KILLER",
-         body="Nidal Hasan was due to face a firing squad at 1pm CT \u2014 the first since 1961.",
+    dict(num=8, kicker="UNITED STATES · TEXAS", head="FORT HOOD KILLER EXECUTED",
+         body="Nidal Hasan was executed by firing squad — first US military execution since 1961.",
          scene=scene_forthood),
     dict(num=9, kicker="VENEZUELA", head="STONES THROWN AT MACHADO CONVOY",
          body="Maria Corina Machado\u2019s convoy was pelted with stones on the road to a shrine.",
@@ -713,16 +700,15 @@ CARDS_ROW2 = [
     dict(num=13, kicker="IRAN · GULF", head="TEHRAN: F-16 DOWNED BY FRIENDLY FIRE",
          body="Iran said the US F-16 was shot down by another US fighter.",
          scene=scene_f16),
-    dict(num=14, kicker="RUSSIA", head="MOSCOW SUMMONS UK, FRENCH ENVOYS",
-         body="Russia summoned the UK and French envoys over a fake transcript.",
-         scene=scene_moscow),
+    dict(num=14, kicker="SOUTH CHINA SEA", head="CHINA WATER-CANNONS PHILIPPINE SHIP",
+         body="China's coast guard used a water cannon on a Philippine vessel in the South China Sea.",
+         scene=scene_watercannon),
     dict(num=15, kicker="UNITED STATES", head="STORM THREATENS TORNADOES, SNOW",
          body="Weekend storm brings tornadoes to the Plains, snow to Rockies.",
          scene=scene_storm),
-    dict(num=16, kicker="UNITED STATES · TECH", head="DOORDASH HIT BY AI-ASSISTED BREACH",
-         body="DoorDash disclosed a breach carried out with AI help, as AI security scares "
-              "mount.",
-         scene=scene_doordash),
+    dict(num=16, kicker="UNITED STATES · TECH", head="AI GIANTS RACE TO SHIELD CRYPTO",
+         body="OpenAI and Anthropic sped up safeguards to stop AI attacks on internet encryption.",
+         scene=scene_aishield),
 ]
 
 TIMELINE = [
@@ -731,22 +717,22 @@ TIMELINE = [
     ("~10:00", "India-flagged tanker hit off Fujairah; 33 crew safe"),
     ("~12:00", "MI6 chief warns of \u201cpotentially catastrophic\u201d AI risks, Doha"),
     ("17:00", "Gambia polls close after nine hours of voting"),
-    ("~17:30", "Stones thrown at Machado convoy in Portuguesa"),
-    ("19:00", "Fort Hood execution due, 1pm CT \u2014 first since 1961"),
+    ("P.M.", "Stones thrown at Machado convoy in Portuguesa"),
+    ("19:17", "Hasan executed by firing squad, first since 1945"),
     ("EVENING", "Saudi coalition announces \u201cdecisive military response\u201d"),
 ]
 
 ALSO_ON = [
     "Alibaba open-sources Qwen4-35B, a 1m-token-context model",
-    "Google makes MedGemma 2 generally available",
-    "Anthropic fast-tracked into the Nasdaq-100",
-    "MiniMax\u2019s M4 model lifts its Hong Kong shares 19%",
+    "At least 30 killed in attacks on villages in Nigeria's Plateau state",
+    "Hezbollah chief vows protests against Lebanon's government",
+    "India's IOC approves $1.8bn green ammonia, petrochemical projects",
     "Shijiazhuang and Russian Railways open a cross-border freight route",
     "Christians in Nazareth prepare for Christmas, hope for a new government",
-    "Cloudflare pulls its critical-systems deadline forward to Q1 2027",
-    "NYT: US has lost 69 drones since the Iran war began",
-    "Iran has struck 15+ commercial ships leaving Hormuz under US protection",
-    "Trump speaks with Israeli opposition leader Gadi Eisenkot",
+    "Mercedes strikes deal to keep German plants open, invest €7bn",
+    "Hadjar takes first F1 pole in the season finale at Abu Dhabi",
+    "Marchand smashes 400m medley world record in 3:52.23",
+    "England seal Women's World Cup place; Iceland qualify for first time",
     "QatarEnergy: Hormuz disruption delays North Field West expansion",
     "Nuclear ban treaty review ends: elimination \u201cthe only guarantee\u201d",
 ]
